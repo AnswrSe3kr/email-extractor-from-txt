@@ -1,0 +1,6 @@
+not-an-email
+@nodomain.com
+user@
+user@.com
+invalid..dots@domain.com
+spaces in@email.com

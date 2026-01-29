@@ -1,0 +1,6 @@
+mailto:admin@empresa.com
+noreply@servico.com?subject=test
+nome.sobrenome@dominio.com.br
+nfe@fiscal.com.br
+sac@atendimento.com
+user+tag@gmail.com

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email-extractor-from-txt"
+version = "1.0.0"
+description = "Ferramenta CLI para extração, validação, análise e auditoria forense de e-mails a partir de arquivos .txt"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "AnswrSe3kr" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = [
+    "rich>=13.0.0",
+    "chardet>=5.0.0",
+    "email-validator>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+    "pre-commit>=3.0.0",
+]
+
+[project.scripts]
+email-extractor = "email_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = [".."]
+include = ["email_extractor*"]
+
+[tool.setuptools.package-dir]
+"" = ".."
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["..", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# report/html.py: CSS/HTML inline com linhas longas por natureza
+# tests: imports após sys.path.insert são intencionais
+[tool.ruff.lint.per-file-ignores]
+"report/html.py" = ["E501"]
+"tests/test_extractor.py" = ["E402"]
+"tests/test_pipeline_smoke.py" = ["E402"]
+"tests/test_validators.py" = ["E402"]
