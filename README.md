@@ -1,3 +1,4 @@
+<img src="docs/icon.png" alt="Email TXT Extractor" width="180"/>
 # 📧 Email Extractor from TXT
 
 Ferramenta **CLI-only** em Python para extração, validação, análise e auditoria forense de e-mails a partir de arquivos `.txt`, com foco em robustez, rastreabilidade, qualidade de dados e excelente experiência no terminal (Rich + emojis sempre ativos).
